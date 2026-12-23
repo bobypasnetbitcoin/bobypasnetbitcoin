@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veilleur — fonctionnalités proposées</title>
+<meta name="claude:search" content="Page de présentation de fonctionnalités proposées pour l'application de contrôle parental Veilleur : demande de temps, routines, rappels de médicaments, bouton d'urgence, rapport hebdomadaire sobre, conseils d'usage numérique. Chaque carte indique le bénéfice, la difficulté technique et les risques. Autres noms : feuille de route produit, liste de fonctionnalités, maquette de présentation.">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--line:#dbe3ec;--ink:#1d2b3a;--mu:#5d6f82;--teal:#2a9d8f;--indigo:#4a5fc1;--warn:#b26a00;--ok:#2e7d4f;--bad:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 40px;display:flex;flex-direction:column;gap:20px}
+h1{font-size:1.7em;font-weight:700}
+.lead{color:var(--mu)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.92em}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:opacity .25s}
+.card.hide{display:none}
+.card h2{font-size:1.1em}
+.tag{align-self:flex-start;font-size:.78em;padding:3px 10px;border-radius:999px;background:#e8f5f3;color:var(--teal);font-weight:600}
+.card p{color:var(--ink);font-size:.95em}
+.meta{margin-top:auto;display:grid;gap:6px;font-size:.86em;border-top:1px solid var(--line);padding-top:10px}
+.meta span b{font-weight:600}
+.d-low b{color:var(--ok)}
+.d-mid b{color:var(--warn)}
+.d-high b{color:var(--bad)}
+.note{background:#fff8e6;border:1px solid #f1d28a;border-radius:14px;padding:16px;font-size:.92em}
+.note h2{font-size:1em;margin-bottom:6px;color:var(--warn)}
+footer{color:var(--mu);font-size:.85em;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Veilleur : fonctionnalités proposées</h1>
+    <p class="lead">Chaque fonction est pensée pour la confiance : tout le monde voit les mêmes règles, et rien ne se fait sans accord.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filtrer par public">
+    <button class="chip" data-f="all" aria-pressed="true">Tous</button>
+    <button class="chip" data-f="enfant" aria-pressed="false">Enfants</button>
+    <button class="chip" data-f="parent" aria-pressed="false">Parents</button>
+    <button class="chip" data-f="senior" aria-pressed="false">Seniors</button>
+  </div>
+
+  <section class="grid" id="grid">
+    <article class="card" data-who="enfant parent">
+      <span class="tag">Enfant + Parent</span>
+      <h2>Demande de temps supplémentaire</h2>
+      <p>L'enfant appuie sur « Demander du temps », choisit une durée et un motif court. Le parent accepte ou refuse en un geste, depuis son téléphone.</p>
+      <div class="meta"><span>Bénéfice : <b>dialogue au lieu de conflit</b></span><span>Difficulté : <b class="d-low">faible</b></span><span>Risque : aucun, la demande reste visible des deux côtés.</span></div>
+    </article>
+
+    <article class="card" data-who="enfant parent">
+      <span class="tag">Enfant + Parent</span>
+      <h2>Routines automatiques</h2>
+      <p>Des modes selon l'heure : devoirs, repas, sommeil. Chaque mode se règle une fois, puis s'active seul. L'enfant voit le mode en cours et l'heure de fin.</p>
+      <div class="meta"><span>Bénéfice : <b>moins de négociations quotidiennes</b></span><span>Difficulté : <b class="d-low">faible</b></span><span>Risque : à éviter si l'enfant ne comprend pas la règle.</span></div>
+    </article>
+
+    <article class="card" data-who="parent">
+      <span class="tag">Parent</span>
+      <h2>Rapport hebdomadaire sobre</h2>
+      <p>Trois indicateurs par semaine : temps d'écran total, applis les plus utilisées, demandes acceptées. Pas d'historique détaillé de navigation.</p>
+      <div class="meta"><span>Bénéfice : <b>vision claire sans espionnage</b></span><span>Difficulté : <b class="d-mid">moyenne</b></span><span>Risque : nécessite des permissions système sensibles.</span></div>
+    </article>
+
+    <article class="card" data-who="senior">
+      <span class="tag">Senior</span>
+      <h2>Rappels de médicaments</h2>
+      <p>Planning simple, rappel visuel et sonore, validation d'une touche. Si une prise est oubliée, un proche de confiance est prévenu, uniquement si la personne l'a accepté.</p>
+      <div class="meta"><span>Bénéfice : <b>sécurité sans perte d'autonomie</b></span><span>Difficulté : <b class="d-low">faible</b></span><span>Risque : ne remplace pas un avis médical. Ne pas l'annoncer comme un dispositif de soins.</span></div>
+    </article>
+
+    <article class="card" data-who="senior">
+      <span class="tag">Senior</span>
+      <h2>Bouton d'urgence</h2>
+      <p>Un grand bouton SOS sur l'écran d'accueil. Il appelle les contacts choisis et envoie la position à ces seuls contacts, uniquement au moment de l'appui.</p>
+      <div class="meta"><span>Bénéfice : <b>aide immédiate</b></span><span>Difficulté : <b class="d-mid">moyenne</b></span><span>Risque : ne doit jamais remplacer le 112. Tester la géolocalisation sur vrai appareil.</span></div>
+    </article>
+
+    <article class="card" data-who="enfant">
+      <span class="tag">Enfant</span>
+      <h2>Mini-parcours d'usage numérique</h2>
+      <p>Courtes leçons en images : repérer une arnaque, garder un mot de passe secret, savoir quand arrêter. Une petite étape par jour, avec un badge.</p>
+      <div class="meta"><span>Bénéfice : <b>autonomie et esprit critique</b></span><span>Difficulté : <b class="d-low">faible</b></span><span>Risque : contenu à valider avec un pédagogue avant publication.</span></div>
+    </article>
+  </section>
+
+  <section class="note">
+    <h2>Ce qu'il faut savoir avant de coder</h2>
+    <p>Les fonctions qui limitent des applis, mesurent le temps d'écran ou localisent un appareil dépendent des autorisations du système (Android pour l'APK, iOS pour l'iPhone). Elles ne fonctionnent pas dans une simple page web. Pour des enfants, il faut aussi un consentement clair et un respect du RGPD. Je te recommande de commencer par la demande de temps et les routines : elles ont le meilleur rapport bénéfice / risque et ne demandent pas de permissions sensibles.</p>
+  </section>
+
+  <footer>Maquette de présentation · fonctionnalités proposées</footer>
+</div>
+
+<script>
+const chips = document.querySelectorAll('.chip');
+const cards = document.querySelectorAll('.card');
+chips.forEach(c => c.addEventListener('click', () => {
+  const f = c.dataset.f;
+  chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+  cards.forEach(card => {
+    const show = f === 'all' || card.dataset.who.split(' ').includes(f);
+    card.classList.toggle('hide', !show);
+  });
+}));
+</script>
+</body>
+</html>
