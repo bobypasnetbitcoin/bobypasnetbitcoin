@@ -55,6 +55,10 @@ h2{font-size:1em;font-weight:700;margin-bottom:10px}
 .sent{display:none;text-align:center;padding:14px;border-radius:14px;background:var(--forest-soft);color:var(--forest);font-weight:600}
 .sent.on{display:block}
 .kidbox{display:flex;flex-direction:column;gap:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions .pill{text-align:center}
+.app{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:.95em}
+.app:first-of-type{border-top:0}
 .kidbox p{color:var(--mu);font-size:.95em}
 .kidbox .reassure{font-size:.9em;color:var(--forest)}
 </style>
@@ -120,9 +124,36 @@ h2{font-size:1em;font-weight:700;margin-bottom:10px}
     </div>
 
     <div class="card">
-      <h2>Règles actives</h2>
-      <div class="row"><span>Devoirs (17 h – 18 h)</span><span>Activé</span></div>
-      <div class="row" style="margin-top:6px"><span>Sommeil (20 h 30 – 7 h)</span><span>Activé</span></div>
+      <h2>Actions rapides pour Léo</h2>
+      <div class="actions">
+        <button class="pill" data-act="Appareil verrouillé immédiatement">Verrouiller</button>
+        <button class="pill ghost" data-act="Internet coupé sur la tablette">Couper internet</button>
+        <button class="pill ghost" data-act="30 minutes accordées">Accorder 30 min</button>
+        <button class="pill ghost" data-act="Code de déblocage affiché (démo)">Code de déblocage</button>
+      </div>
+      <p class="log" id="act-log">Chaque action est notée ici, pour que Léo sache ce qui s'est passé.</p>
+    </div>
+
+    <div class="card">
+      <h2>Prochain blocage</h2>
+      <div class="row"><span>Couvre-feu nocturne (20 h – 7 h)</span><span>dans 1 h 25</span></div>
+      <div class="bar"><i style="width:40%"></i></div>
+      <div class="row"><span>Maintenant 18 h 34</span><span>Blocage à 20 h 00</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Temps d'écran par application</h2>
+      <div class="app"><span>Tablette · Jeux éducatifs</span><b>1 h 10</b></div>
+      <div class="app"><span>Lecteur de livres</span><b>32 min</b></div>
+      <div class="app"><span>Messagerie famille</span><b>14 min</b></div>
+      <div class="app"><span>Navigateur</span><b>3 min</b></div>
+    </div>
+
+    <div class="card">
+      <h2>Bonnes actions de Léo</h2>
+      <div class="row"><span>Devoirs terminés avant 18 h</span><span>✓ cette semaine</span></div>
+      <div class="row" style="margin-top:6px"><span>Série de 3 jours sans dépassement</span><span>✓ en cours</span></div>
+      <p class="log">Les bonnes actions sont visibles par Léo et par ses parents, dans le même écran.</p>
     </div>
   </section>
 
@@ -177,6 +208,12 @@ $('close-alert').addEventListener('click', () => {
   $('pos').style.display = 'none';
   renderAlert();
 });
+
+document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+  const log = $('act-log');
+  const t = new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+  log.textContent = t + ' · ' + b.dataset.act + ' (démo, aucune action réelle).';
+}));
 
 function alert_note(text) {
   const p = $('pos');
