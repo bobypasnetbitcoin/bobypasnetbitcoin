@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veilleur — parcours parent et alerte SOS</title>
+<meta name="claude:search" content="Maquette de démonstration du parcours d'un parent dans l'application Veilleur : tableau de bord de l'enfant (temps d'écran, demande de temps) et alerte SOS envoyée depuis l'appareil de l'enfant. Données fictives. Autres noms : prototype de parcours parent, démo d'alerte SOS, mockup de contrôle parental.">
+<style>
+:root{--bg:#fbf7f0;--card:#ffffff;--line:#e7dccb;--ink:#2b2418;--mu:#7a6d58;--forest:#2f5d50;--forest-soft:#e3eee9;--sand:#f3ead8;--terra:#c8553d;--terra-soft:#fbe6df;--gold:#b8860b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;min-height:100vh}
+.demo{background:var(--sand);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88em;color:var(--mu)}
+.demo .sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{all:unset;cursor:pointer;padding:7px 14px;font-size:.92em}
+.seg button[aria-pressed="true"]{background:var(--forest);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--forest);outline-offset:-3px}
+.wrap{max-width:560px;margin:0 auto;padding:22px 18px 36px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;gap:12px}
+header .mark{width:42px;height:42px;border-radius:12px;background:var(--forest);display:grid;place-items:center}
+header .mark svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+header h1{font-size:1.3em;font-weight:700}
+header p{color:var(--mu);font-size:.9em}
+.view{display:none;flex-direction:column;gap:16px}
+.view.on{display:flex}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.kid{display:flex;align-items:center;gap:14px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--forest-soft);display:grid;place-items:center;font-weight:700;color:var(--forest);font-size:1.2em}
+.kid b{font-size:1.1em;display:block}
+.kid small{color:var(--mu)}
+.status{margin-left:auto;font-size:.82em;padding:5px 10px;border-radius:999px;background:var(--forest-soft);color:var(--forest);font-weight:600;white-space:nowrap}
+.status.alert{background:var(--terra);color:#fff}
+.bar{height:12px;border-radius:999px;background:var(--sand);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:62%;background:var(--forest);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:.92em;color:var(--mu)}
+h2{font-size:1em;font-weight:700;margin-bottom:10px}
+.req{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.req:first-of-type{border-top:0}
+.req span{flex:1}
+.req small{color:var(--mu);display:block}
+.pill{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;font-size:.9em;font-weight:600;background:var(--forest);color:#fff}
+.pill.ghost{background:transparent;color:var(--forest);border:1px solid var(--forest)}
+.pill:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sos-alert{background:var(--terra-soft);border:2px solid var(--terra);border-radius:18px;padding:18px;display:none;flex-direction:column;gap:12px}
+.sos-alert.on{display:flex}
+.sos-alert h2{color:var(--terra);font-size:1.15em}
+.sos-alert p{font-size:.95em}
+.sos-alert .btns{display:flex;flex-wrap:wrap;gap:8px}
+.sos-alert .btns .pill{background:var(--terra)}
+.sos-alert .btns .pill.ghost{background:#fff;color:var(--terra);border-color:var(--terra)}
+.log{font-size:.85em;color:var(--mu);border-top:1px dashed var(--line);padding-top:10px}
+.sos-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%;text-align:center;padding:26px;border-radius:24px;background:var(--terra);color:#fff;font-weight:800;font-size:1.5em;letter-spacing:.04em;box-shadow:0 8px 22px rgba(200,85,61,.35)}
+.sos-btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.sos-btn small{display:block;font-size:.5em;font-weight:500;letter-spacing:0;margin-top:6px;opacity:.95}
+.sent{display:none;text-align:center;padding:14px;border-radius:14px;background:var(--forest-soft);color:var(--forest);font-weight:600}
+.sent.on{display:block}
+.kidbox{display:flex;flex-direction:column;gap:12px}
+.kidbox p{color:var(--mu);font-size:.95em}
+.kidbox .reassure{font-size:.9em;color:var(--forest)}
+</style>
+</head>
+<body>
+
+<div class="demo">
+  <span>Démo : données fictives</span>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="Choisir la vue">
+    <button id="v-parent" aria-pressed="true">Vue parent</button>
+    <button id="v-enfant" aria-pressed="false">Vue enfant</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <span class="mark"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <div>
+      <h1>Veilleur</h1>
+      <p id="sub">Tableau de bord parent</p>
+    </div>
+  </header>
+
+  <!-- VUE PARENT -->
+  <section class="view on" id="parent">
+    <div class="sos-alert" id="alert" role="alert">
+      <h2>Léo a appuyé sur SOS</h2>
+      <p>Il a envoyé sa position à ses contacts de confiance, à <span id="when">17 h 40</span>. Tu peux l'appeler tout de suite ou appeler les secours.</p>
+      <div class="btns">
+        <button class="pill" id="call-kid">Appeler Léo</button>
+        <button class="pill ghost" id="call-112">Appeler le 112</button>
+        <button class="pill ghost" id="see-pos">Voir la position</button>
+      </div>
+      <p class="log" id="pos" style="display:none">Position partagée à l'appui uniquement. Elle ne sera plus visible dès que Léo le décide ou que l'alerte est clôturée.</p>
+      <button class="pill ghost" id="close-alert" style="align-self:flex-start">Clôturer l'alerte</button>
+    </div>
+
+    <div class="card">
+      <div class="kid">
+        <div class="avatar">LÉ</div>
+        <div>
+          <b>Léo, 9 ans</b>
+          <small>Tablette · dernière activité à l'instant</small>
+        </div>
+        <span class="status" id="status">Tout va bien</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Temps d'écran aujourd'hui</h2>
+      <div class="bar"><i></i></div>
+      <div class="row"><span>1 h 52 utilisées</span><span>1 h 08 restantes</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Demandes de Léo</h2>
+      <div class="req">
+        <span><b>30 minutes de plus</b><small>« Pour finir mon exposé »</small></span>
+        <button class="pill">Accepter</button>
+        <button class="pill ghost">Refuser</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Règles actives</h2>
+      <div class="row"><span>Devoirs (17 h – 18 h)</span><span>Activé</span></div>
+      <div class="row" style="margin-top:6px"><span>Sommeil (20 h 30 – 7 h)</span><span>Activé</span></div>
+    </div>
+  </section>
+
+  <!-- VUE ENFANT (démo) -->
+  <section class="view" id="enfant">
+    <div class="card kidbox">
+      <h2>Bonjour Léo</h2>
+      <p>Tu peux appuyer sur le bouton SOS si tu as besoin d'aide. Tes parents et tes contacts de confiance seront prévenus tout de suite.</p>
+      <button class="sos-btn" id="sos">SOS<small>Appuie si tu as besoin d'aide</small></button>
+      <div class="sent" id="sent">Alerte envoyée. Un adulte va te répondre.</div>
+    </div>
+    <div class="card kidbox">
+      <p class="reassure">Tu sais toujours combien de temps il te reste : 1 h 08.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let alertOn = false;
+
+function setView(v) {
+  const parent = v === 'parent';
+  $('parent').classList.toggle('on', parent);
+  $('enfant').classList.toggle('on', !parent);
+  $('v-parent').setAttribute('aria-pressed', String(parent));
+  $('v-enfant').setAttribute('aria-pressed', String(!parent));
+  $('sub').textContent = parent ? 'Tableau de bord parent' : 'Vue de Léo (démo)';
+}
+
+function renderAlert() {
+  $('alert').classList.toggle('on', alertOn);
+  $('status').textContent = alertOn ? 'Alerte SOS' : 'Tout va bien';
+  $('status').classList.toggle('alert', alertOn);
+}
+
+$('v-parent').addEventListener('click', () => setView('parent'));
+$('v-enfant').addEventListener('click', () => setView('enfant'));
+
+$('sos').addEventListener('click', () => {
+  alertOn = true;
+  $('sent').classList.add('on');
+  renderAlert();
+});
+
+$('call-kid').addEventListener('click', () => alert_note('Appel vers Léo (démo, aucun appel réel).'));
+$('call-112').addEventListener('click', () => alert_note('Appel au 112 (démo, aucun appel réel).'));
+$('see-pos').addEventListener('click', () => { $('pos').style.display = 'block'; });
+$('close-alert').addEventListener('click', () => {
+  alertOn = false;
+  $('sent').classList.remove('on');
+  $('pos').style.display = 'none';
+  renderAlert();
+});
+
+function alert_note(text) {
+  const p = $('pos');
+  p.style.display = 'block';
+  p.textContent = text;
+}
+</script>
+</body>
+</html>
